@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Balancetes - Sistema de Gestão</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="office-background">
+
+    <header class="page-header">
+        <div class="header-content">
+            <img src="logohorizontal2.png" alt="Logo Transpare" class="header-logo">
+            <div class="user-info">
+                <a href="setores.html" class="header-action-btn" title="Página Inicial">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <a href="contabilidade.html" class="back-button-pro" title="Voltar para o Painel de Contabilidade">
+                    <i class="fa-solid fa-chevron-left"></i> Voltar
+                </a>
+                <span id="userName"></span>
+                <button id="logoutButton" class="logout-button" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-title-header">
+            <h1><i class="fa-solid fa-file-invoice-dollar"></i> Controle de Balancetes</h1>
+            <div class="page-actions">
+                <button id="generate-balancete-report-btn" class="form-button pdf-btn"><i class="fa-solid fa-file-pdf"></i> Gerar Relatório</button>
+            </div>
+        </div>
+
+        <!-- Navegador de Mês -->
+        <div class="month-navigator">
+            <button id="prev-month-btn" class="month-nav-btn" title="Mês Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2 id="current-month-year"></h2>
+            <button id="next-month-btn" class="month-nav-btn" title="Próximo Mês"><i class="fa-solid fa-chevron-right"></i></button>
+            <button id="today-btn" class="month-nav-btn today">Mês Atual</button>
+            <input type="month" id="month-picker" class="month-picker-input" title="Selecionar mês e ano">
+        </div>
+
+        <!-- Indicador de Competência -->
+        <div class="competence-indicator">
+            <p>Exibindo balancetes para a competência de: <strong id="competence-month-year"></strong></p>
+        </div>
+
+        <!-- Tabela de Balancetes -->
+        <div class="table-wrapper">
+            <table class="data-table" id="balancete-table">
+                <thead>
+                    <tr>
+                        <th>Condomínio</th>
+                        <th>Chegada Documentação</th>
+                        <th>Balancete Fechado</th>
+                        <th>Balancete Pronto</th>
+                        <th>Enviado</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="balancete-table-body">
+                    <!-- Linhas da tabela serão inseridas aqui -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal de Comentários -->
+    <div id="comment-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Notas Explicativas - <span id="comment-condo-name"></span></h2>
+                <button id="close-comment-modal" class="close-modal-btn">&times;</button>
+            </div>
+            <div id="comment-list" class="comment-list">
+                <!-- Comentários existentes serão inseridos aqui -->
+            </div>
+            <form id="comment-form" class="comment-form">
+                <textarea id="comment-text" placeholder="Adicionar uma nova nota..." required></textarea>
+                <button type="submit" class="form-button save">Salvar Nota</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="slim-footer">
+        <div class="footer-content">
+            <!-- Conteúdo do rodapé aqui -->
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Transpare Gestão Condominial. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para Selecionar Mês do Relatório -->
+    <div id="month-picker-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 id="month-picker-modal-title">Selecionar Competência</h2>
+                <button id="close-month-picker-modal" class="close-modal-btn">&times;</button>
+            </div>
+            <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
+                <label for="report-month-input">Selecione o mês e ano da competência:</label>
+                <input type="month" id="report-month-input" class="month-picker-input" style="width: 100%; padding: 10px;">
+            </div>
+            <div class="form-buttons">
+                <button id="generate-report-from-modal-btn" class="form-button save">Gerar Relatório</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDKs do Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script src="./database.js"></script>
+    <script src="./auth.js"></script>
+
+    <!-- Bibliotecas para Geração de Relatórios -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>

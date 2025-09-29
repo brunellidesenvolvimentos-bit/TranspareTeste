@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Assembléias - Sistema de Gestão</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="office-background">
+
+    <header class="page-header">
+        <div class="header-content">
+            <img src="logohorizontal2.png" alt="Logo Transpare" class="header-logo">
+            <div class="user-info">
+                <a href="setores.html" class="header-action-btn" title="Página Inicial">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <a href="atendimento.html" class="back-button-pro" title="Voltar para o Painel de Atendimento">
+                    <i class="fa-solid fa-chevron-left"></i> Voltar
+                </a>
+                <span id="userName"></span>
+                <button id="logoutButton" class="logout-button" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-title-header">
+            <h1><i class="fa-solid fa-gavel"></i> Gestão de Assembléias</h1>
+            <div class="page-actions">
+                <button id="generate-assembly-report-btn" class="form-button pdf-btn"><i class="fa-solid fa-file-pdf"></i> Gerar Relatório</button>
+                <button id="add-assembly-btn" class="form-button new-user-btn"><i class="fa-solid fa-plus"></i> Nova Assembléia</button>
+            </div>
+        </div>
+
+        <!-- Navegador de Mês -->
+        <div class="month-navigator">
+            <button id="prev-month-btn" class="month-nav-btn" title="Mês Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2 id="current-month-year"></h2>
+            <button id="next-month-btn" class="month-nav-btn" title="Próximo Mês"><i class="fa-solid fa-chevron-right"></i></button>
+            <button id="today-btn" class="month-nav-btn today">Hoje</button>
+            <input type="month" id="month-picker" class="month-picker-input" title="Selecionar mês e ano">
+        </div>
+
+        <!-- Dashboard de Status das Atas -->
+        <div class="stats-dashboard" id="assembly-dashboard">
+            <!-- Cards do dashboard serão inseridos aqui -->
+        </div>
+
+        <!-- Tabela de Assembléias -->
+        <div class="table-wrapper">
+            <table class="data-table" id="assembly-table">
+                <thead>
+                    <tr>
+                        <th>Data Solicitação</th>
+                        <th>Condomínio</th>
+                        <th>Data Assembléia</th>
+                        <th>Pautas</th>
+                        <th>Preposto</th>
+                        <th>Status da Ata</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="assembly-table-body">
+                    <!-- Linhas da tabela serão inseridas aqui -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal para Adicionar/Editar Assembléia -->
+    <div id="assembly-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="assembly-modal-title">Nova Solicitação de Assembléia</h2>
+                <button id="close-assembly-modal" class="close-modal-btn">&times;</button>
+            </div>
+            <form id="assembly-form" class="user-form">
+                <input type="hidden" id="assembly-id">
+                <div class="form-group">
+                    <label for="assembly-solicitacao">Data da Solicitação</label>
+                    <input type="date" id="assembly-solicitacao" required>
+                </div>
+                <div class="form-group">
+                    <label for="assembly-condominio">Condomínio</label>
+                    <input type="text" id="assembly-condominio" required>
+                </div>
+                <div class="form-group">
+                    <label for="assembly-data">Data da Assembléia</label>
+                    <input type="date" id="assembly-data" required>
+                </div>
+                <div class="form-group">
+                    <label for="assembly-pautas">Pautas Principais</label>
+                    <textarea id="assembly-pautas" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="assembly-preposto">Preposto Designado</label>
+                    <input type="text" id="assembly-preposto">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="form-button save">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Gerenciar Atas -->
+    <div id="ata-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Gerenciar Ata - <span id="ata-condo-name"></span></h2>
+                <button id="close-ata-modal" class="close-modal-btn">&times;</button>
+            </div>
+            <form id="ata-form" class="user-form">
+                <input type="hidden" id="ata-assembly-id">
+                <div class="form-group"><label>Confecção da Minuta:</label><input type="date" id="ata-confeccao"></div>
+                <div class="form-group"><label>Enviado para Assinar:</label><input type="date" id="ata-enviado"></div>
+                <div class="form-group"><label>Retorno Assinado:</label><input type="date" id="ata-retorno"></div>
+                <div class="form-group"><label>Registrado em Cartório:</label><input type="date" id="ata-registrado"></div>
+                <div class="form-group"><label>Publicado no Sistema:</label><input type="date" id="ata-publicado"></div>
+                <div class="form-buttons">
+                    <button type="submit" class="form-button save">Salvar Datas da Ata</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="slim-footer">
+        <div class="footer-content">
+            <!-- Conteúdo do rodapé aqui -->
+        </div>
+    </footer>
+
+    <!-- Modal para Selecionar Mês do Relatório -->
+    <div id="month-picker-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 id="month-picker-modal-title">Selecionar Mês para o Relatório</h2>
+                <button id="close-month-picker-modal" class="close-modal-btn">&times;</button>
+            </div>
+            <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
+                <label for="report-month-input">Selecione o mês e ano:</label>
+                <input type="month" id="report-month-input" class="month-picker-input" style="width: 100%; padding: 10px;">
+            </div>
+            <div class="form-buttons">
+                <button id="generate-report-from-modal-btn" class="form-button save">Gerar Relatório</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDKs do Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <!-- Bibliotecas para Geração de Relatórios -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Scripts da Aplicação -->
+    <script src="./database.js"></script>
+    <script src="./auth.js"></script>
+</body>
+</html>

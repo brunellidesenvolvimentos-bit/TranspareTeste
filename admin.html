@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Administrador</title>
+    <link rel="stylesheet" href="./style.css">
+    
+    <!-- Ícone do site (Favicon) -->
+    <link rel="icon" type="image/png" href="./logo.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="office-background">
+
+    <header class="page-header">
+        <div class="header-content">
+            <img src="./logohorizontal2.png" alt="Logo Transpare" class="header-logo">
+            <div class="user-info">
+                <div class="admin-nameplate">
+                    <span id="userName"></span>
+                </div>
+                <button id="logoutButton" class="logout-button" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <!-- Barra Lateral de Navegação -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="setores.html" class="nav-link">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <span>Painel de Setores</span>
+                </a>
+                <a href="relatorios.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+                <!-- Link do Admin - Será exibido via JS se o usuário for admin -->
+                <a href="admin.html" class="nav-link" id="admin-panel-link" style="display: none;">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Painel Admin</span>
+                </a>
+                <a href="./cadastro-condominios.html" class="nav-link">
+                    <i class="fa-solid fa-building-user"></i>
+                    <span>Cadastro de Condomínios</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Configurações do Sistema</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Informações sobre o sistema</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <div class="dashboard-container">
+                <!-- Seção de Gerenciamento de Usuários -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-users-gear"></i> Gerenciar Usuários</h2>
+                        <button id="newUserButton" class="form-button new-user-btn">
+                            <i class="fa-solid fa-plus"></i> Criar Novo Usuário
+                        </button>
+                    </div>
+                    
+                    <!-- Formulário para criar/editar usuário -->
+                    <div id="userFormContainer" class="user-form-container">
+                        <form id="userForm" class="user-form">
+                            <input type="hidden" id="userId">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="userNameInput">Nome Completo</label>
+                                    <input type="text" id="userNameInput" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="userLoginInput">Login de Acesso</label>
+                                    <input type="text" id="userLoginInput" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="userPasswordInput">Senha (mínimo 6 caracteres)</label>
+                                    <input type="password" id="userPasswordInput" required minlength="6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="userRoleInput">Perfil</label>
+                                    <select id="userRoleInput">
+                                        <option value="user">Usuário</option>
+                                        <option value="admin">Administrador</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="userSectorInput">Setor da Empresa</label>
+                                    <select id="userSectorInput" required></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="userEmailInput">Email (para login)</label>
+                                    <input type="email" id="userEmailInput" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="userWhatsappInput">Whatsapp (Opcional)</label>
+                                    <input type="text" id="userWhatsappInput">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Permissões de Setores</label>
+                                <div id="permissionsContainer" class="permissions-grid">
+                                    <!-- Checkboxes de permissão serão inseridos aqui -->
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="form-button save">Salvar Usuário</button>
+                                <button type="button" id="clearFormButton" class="form-button clear">Limpar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tabela de usuários existentes -->
+                    <div class="user-table-container">
+                        <table id="userTable">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Login</th>
+                                    <th>Perfil</th>
+                                    <th>Setor</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Linhas da tabela serão inseridas aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="slim-footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <p><i class="fa-solid fa-phone"></i> Telefone: (71) 3102-8000</p>
+                <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: (71) 99129-7405 | (71) 99106-8000</p>
+            </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/transparegestao/?igsh=MTV6enhtN2hndnd0cA%3D%3D&utm_source=qr#" target="_blank" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.transparecond.adm.br/" target="_blank" aria-label="Nosso Site">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Transpare Gestão Condominial. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SDKs do Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script src="./database.js"></script>
+    <script src="./auth.js"></script>
+</body>
+</html>

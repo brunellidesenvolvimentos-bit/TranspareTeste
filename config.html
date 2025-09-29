@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações do Sistema - Sistema de Gestão</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="office-background">
+
+    <header class="page-header">
+        <div class="header-content">
+            <img src="./logohorizontal2.png" alt="Logo Transpare" class="header-logo">
+            <div class="user-info">
+                <div class="admin-nameplate">
+                    <span id="userName"></span>
+                </div>
+                <button id="logoutButton" class="logout-button" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <!-- Barra Lateral de Navegação -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="setores.html" class="nav-link">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <span>Painel de Setores</span>
+                </a>
+                <a href="relatorios.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="admin.html" class="nav-link" id="admin-panel-link" style="display: none;">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Painel Admin</span>
+                </a>
+                <a href="./cadastro-condominios.html" class="nav-link">
+                    <i class="fa-solid fa-building-user"></i>
+                    <span>Cadastro de Condomínios</span>
+                </a>
+                <a href="config.html" class="nav-link" id="config-link">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Configurações do Sistema</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Informações sobre o sistema</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <div class="dashboard-container">
+                <div class="page-title-header">
+                    <h1><i class="fa-solid fa-gears"></i> Configurações do Sistema</h1>
+                </div>
+
+                <!-- Seção de Temas Comemorativos -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-palette"></i> Temas Comemorativos</h2>
+                    </div>
+                    <p class="section-description">Selecione um tema para aplicar a todo o sistema. A alteração será visível para todos os usuários.</p>
+                    <div id="theme-cards-container" class="theme-cards-container">
+                        <!-- Cards de tema serão inseridos aqui pelo JS -->
+                    </div>
+                </section>
+
+                <!-- Seção de Personalização de Cores -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-swatchbook"></i> Cores da Interface</h2>
+                    </div>
+                    <div class="color-customization-area">
+                        <div class="form-group">
+                            <label for="sidebar-color-picker">Cor da Barra Lateral</label>
+                            <input type="color" id="sidebar-color-picker">
+                        </div>
+                        <div class="form-buttons">
+                            <button id="apply-color-btn" class="form-button save">Aplicar Cor</button>
+                            <button id="reset-color-btn" class="form-button clear">Restaurar Padrão</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="./database.js"></script>
+    <script src="./auth.js"></script>
+</body>
+</html>
